@@ -78,7 +78,12 @@ th,td{padding:8px;border-bottom:1px solid #2b344d;text-align:left}
 </div>
 
 <script>
-const PIN="1234", KEY="zen_logs_v3";
+function showPin(){$("pinIn").value=""; show("pinView");}
+function checkPin(){
+  if($("pinIn").value.trim()===PIN){hide("pinView"); renderLogs(); show("logView");}
+  else alert("Wrong PIN (use 1234)");
+}
+
 const CASES=[
   {s:"Context Clues",t:"The thief was <b>furtive</b>, hiding behind marble pillars so cameras wouldn't spot him.",q:"What does 'furtive' mean?",o:["Loud and clumsy","Secretive and sneaky","Lost and confused","Fast and energetic"],a:1,e:"Hiding behind pillars to avoid cameras shows secretive behavior."},
   {s:"Subject-Verb Agreement",t:"Only one sentence on the suspect's note used proper grammar.",q:"Which sentence is grammatically correct?",o:["Neither the guards nor the manager were here.","The box of jewels were under the bench.","Each of the suspects has an alibi.","The team of detectives are searching."],a:2,e:"'Each' is singular, so it takes the singular verb 'has'."},
