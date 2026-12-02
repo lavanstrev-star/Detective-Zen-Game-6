@@ -80,7 +80,8 @@ th,td{padding:8px;border-bottom:1px solid #2b344d;text-align:left}
 </div>
 
 <script>
-const T_USER="admin", T_PASS="ZenTeacher2026", KEY="zen_logs_v3";
+  const T_KEY="zen_teacher_v1", KEY="zen_logs_v3";
+
 
 
 const CASES=[
@@ -142,13 +143,36 @@ function nextQ(){
   else{hide("playView"); $("hud").textContent=""; $("endSummary").textContent=`${sName} (${sClass}) scored ${score} out of ${deck.length}!`; show("endView");}
 }
 function resetGame(){hide("endView"); $("sName").value=""; show("regView");}
-function showPin(){$("tUser").value=""; $("pinIn").value=""; show("pinView");}
-function checkPin(){
-  if($("tUser").value.trim()===T_USER && $("pinIn").value.trim()===T_PASS){hide("pinView"); renderLogs(); show("logView");}
-  else alert("Invalid teacher credentials.");
+function showPin(){
+  $("tUser").value=""; $("pinIn").value="";
+  const saved=localStorage.getItem(T_KEY);
+  if(!saved){
+    $("tTitle").textContent="First-Time Teacher Setup";
+    $("tSub").textContent="Create your private teacher username & password:";
+    $("tActionBtn").textContent="Register Teacher";
+  } else {
+    $("tTitle").textContent="Teacher Login";
+    $("tSub").textContent="";
+    $("tActionBtn").textContent="Login";
+  }
+  show("pinView");
 }
-
+function handleTeacherAuth(){
+  const u=$("tUser").value.trim(), p=$("pinIn").value.trim();
+  if(!u||!p) return alert("Enter both username and password.");
+  const saved=JSON.parse(localStorage.getItem(T_KEY)||"null");
+  if(!saved){
+    localStorage.setItem(T_KEY,JSON.stringify({u,p}));
+    alert("Teacher account registered!");
+    hide("pinView"); renderLogs(); show("logView");
+  } else if(u===saved.u && p===saved.p){
+    hide("pinView"); renderLogs(); show("logView");
+  } else {
+    alert("Invalid teacher username or password.");
+  }
+}
 function renderLogs(){
+
   const logs=JSON.parse(localStorage.getItem(KEY)||"[]");
   $("logBody").innerHTML=logs.length?logs.map(l=>`<tr><td>${l.name}</td><td>${l.cls}</td><td>${l.skill}</td><td>${l.ans}</td><td style="color:${l.res==='Correct'?'#2ecc71':'#e74c3c'}">${l.res}</td></tr>`).join(""):"<tr><td colspan='5'>No records yet.</td></tr>";
 }
