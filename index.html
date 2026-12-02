@@ -31,7 +31,7 @@
 
     .container {
       width: 100%;
-      max-width: 740px;
+      max-width: 780px;
       background: var(--card);
       border-radius: 14px;
       padding: 28px;
@@ -52,7 +52,7 @@
 
     h1 { margin: 0; font-size: 1.6rem; color: var(--accent); }
 
-    .stats { display: flex; gap: 10px; font-weight: bold; font-size: 0.9rem; }
+    .stats { display: flex; gap: 10px; font-weight: bold; font-size: 0.9rem; flex-wrap: wrap; }
 
     .badge {
       background: #273047;
@@ -62,9 +62,37 @@
 
     .badge.timer-warn { background: rgba(231, 76, 60, 0.25); color: #ff7675; }
 
-    .start-screen, .end-screen { text-align: center; padding: 20px 10px; }
+    .start-screen, .end-screen { text-align: center; padding: 16px 10px; }
     .start-screen h2, .end-screen h2 { color: var(--accent); font-size: 1.8rem; margin-top: 0; }
-    .start-screen p { color: var(--muted); line-height: 1.6; max-width: 540px; margin: 0 auto 24px; }
+    .start-screen p { color: var(--muted); line-height: 1.6; max-width: 540px; margin: 0 auto 20px; }
+
+    .name-input-group {
+      margin: 0 auto 20px;
+      max-width: 340px;
+      text-align: left;
+    }
+
+    .name-input-group label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .name-input-group input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #3a4666;
+      background: #151a27;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .name-input-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
 
     .controls-row {
       display: flex;
@@ -145,19 +173,26 @@
     .feedback.good { background: rgba(46, 204, 113, 0.15); border: 1px solid var(--correct); }
     .feedback.bad { background: rgba(231, 76, 60, 0.15); border: 1px solid var(--wrong); }
 
-    .primary-btn {
-      margin-top: 20px;
-      background: var(--accent);
-      color: #121622;
+    .primary-btn, .secondary-btn {
+      margin-top: 16px;
       border: none;
-      padding: 12px 26px;
-      font-size: 1rem;
+      padding: 12px 22px;
+      font-size: 0.95rem;
       font-weight: bold;
       border-radius: 8px;
       cursor: pointer;
     }
 
+    .primary-btn { background: var(--accent); color: #121622; }
     .primary-btn:hover { background: var(--accent-hover); }
+
+    .secondary-btn {
+      background: #2b354f;
+      color: var(--text);
+      border: 1px solid #3f4d73;
+      margin-left: 8px;
+    }
+    .secondary-btn:hover { background: #364261; }
 
     .rank-badge {
       display: inline-block;
@@ -168,8 +203,57 @@
       border-radius: 10px;
       font-size: 1.2rem;
       font-weight: bold;
-      margin: 12px 0;
+      margin: 10px 0;
     }
+
+    /* Teacher Log Table */
+    .teacher-log {
+      margin-top: 24px;
+      text-align: left;
+      background: #151a27;
+      border-radius: 10px;
+      padding: 18px;
+      border: 1px solid #2b344d;
+      display: none;
+    }
+
+    .teacher-log h3 {
+      margin-top: 0;
+      color: var(--accent);
+      font-size: 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .log-table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #262f45;
+      vertical-align: top;
+    }
+
+    th {
+      background: #1f2638;
+      color: var(--muted);
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .status-pass { color: var(--correct); font-weight: bold; }
+    .status-fail { color: var(--wrong); font-weight: bold; }
   </style>
 </head>
 <body>
@@ -177,6 +261,7 @@
     <header>
       <h1>🕵️ Detective Zen</h1>
       <div class="stats" id="hud" style="display:none;">
+        <span class="badge" id="student-badge">Detective</span>
         <span class="badge" id="case-counter">Case 1 / 10</span>
         <span class="badge" id="score-counter">Clues: 0</span>
         <span class="badge" id="timer-badge">⏱️ 30s</span>
@@ -185,15 +270,21 @@
 
     <!-- Start Screen -->
     <div class="start-screen" id="start-screen">
-      <h2>Welcome to the Agency, Junior Detective!</h2>
+      <h2>Welcome to the Agency!</h2>
       <p>
-        Solve 10 Grade 6 English mysteries by analyzing context clues, grammar, figurative language,
-        and reading inferences. Earn your Detective Rank at the end of the shift!
+        Enter your name to begin your Grade 6 English investigation. Your answers will be logged
+        for your teacher's case review at the end of the shift.
       </p>
+
+      <div class="name-input-group">
+        <label for="student-name">Student Full Name</label>
+        <input type="text" id="student-name" placeholder="e.g., Maya Haddad" required />
+      </div>
+
       <div class="controls-row">
         <label class="toggle">
           <input type="checkbox" id="timer-toggle" checked />
-          Enable 30s Case Timer
+          30s Case Timer
         </label>
         <label class="toggle">
           <input type="checkbox" id="sound-toggle" checked />
@@ -213,12 +304,39 @@
       <button class="primary-btn" id="next-btn" style="display:none;">Next Clue →</button>
     </div>
 
-    <!-- End Screen -->
+    <!-- End Screen & Teacher Log -->
     <div class="end-screen" id="end-screen" style="display:none;">
-      <h2>Shift Complete, Detective!</h2>
+      <h2>Shift Complete!</h2>
       <div class="rank-badge" id="rank-display">Rank: Master Sleuth</div>
       <p id="final-summary"></p>
-      <button class="primary-btn" onclick="restartGame()">Play Again</button>
+
+      <div>
+        <button class="primary-btn" onclick="toggleTeacherLog()">📋 View Teacher Log</button>
+        <button class="secondary-btn" onclick="downloadCSV()">⬇️ Download CSV Report</button>
+        <button class="secondary-btn" onclick="restartGame()">🔄 New Student / Play Again</button>
+      </div>
+
+      <div class="teacher-log" id="teacher-log">
+        <h3>
+          <span>Teacher Case Log — <span id="log-student-name"></span></span>
+          <span style="font-size:0.85rem; color:var(--muted);" id="log-timestamp"></span>
+        </h3>
+        <div class="log-table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Skill</th>
+                <th>Student Answer</th>
+                <th>Correct Answer</th>
+                <th>Result</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="log-table-body"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -228,8 +346,11 @@
     let score = 0;
     let timerInterval = null;
     let timeLeft = 30;
+    let questionStartTime = 0;
     let useTimer = true;
     let useSound = true;
+    let studentName = "Student";
+    let studentLog = [];
 
     const startScreen = document.getElementById("start-screen");
     const gameArea = document.getElementById("game-area");
@@ -238,89 +359,5 @@
     const startBtn = document.getElementById("start-btn");
     const timerBadge = document.getElementById("timer-badge");
 
-    // Simple Web Audio API synthesizer for sound effects
     function playTone(type) {
       if (!useSound) return;
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      if (type === "correct") {
-        osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
-        osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1); // E5
-        gain.gain.setValueAtTime(0.15, ctx.currentTime);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.25);
-      } else {
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(180, ctx.currentTime);
-        gain.gain.setValueAtTime(0.12, ctx.currentTime);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.25);
-      }
-    }
-
-    // Load cases from cases.json
-    fetch("cases.json")
-      .then(res => res.json())
-      .then(data => {
-        cases = data;
-        startBtn.disabled = false;
-        startBtn.textContent = "Start Investigation";
-      })
-      .catch(() => {
-        startBtn.textContent = "Error loading cases.json";
-      });
-
-    startBtn.onclick = () => {
-      useTimer = document.getElementById("timer-toggle").checked;
-      useSound = document.getElementById("sound-toggle").checked;
-      timerBadge.style.display = useTimer ? "inline-block" : "none";
-      startScreen.style.display = "none";
-      hud.style.display = "flex";
-      gameArea.style.display = "block";
-      loadCase();
-    };
-
-    function startTimer() {
-      clearInterval(timerInterval);
-      if (!useTimer) return;
-      timeLeft = 30;
-      timerBadge.textContent = `⏱️ ${timeLeft}s`;
-      timerBadge.classList.remove("timer-warn");
-
-      timerInterval = setInterval(() => {
-        timeLeft--;
-        timerBadge.textContent = `⏱️ ${timeLeft}s`;
-        if (timeLeft <= 10) timerBadge.classList.add("timer-warn");
-        if (timeLeft <= 0) {
-          clearInterval(timerInterval);
-          handleTimeout();
-        }
-      }, 1000);
-    }
-
-    function handleTimeout() {
-      const current = cases[currentIndex];
-      const allBtns = document.querySelectorAll(".option-btn");
-      allBtns.forEach(b => b.disabled = true);
-      allBtns[current.answer].classList.add("correct");
-      playTone("wrong");
-
-      const feedbackBox = document.getElementById("feedback-box");
-      feedbackBox.className = "feedback show bad";
-      feedbackBox.textContent = `Time's up! ${current.explanation}`;
-      showNextButton();
-    }
-
-    function loadCase() {
-      const current = cases[currentIndex];
-      document.getElementById("case-counter").textContent = `Case ${currentIndex + 1} / ${cases.length}`;
-      document.getElementById("skill-tag").textContent = `Skill: ${current.skill}`;
-      document.getElementById("story-text").innerHTML = current.story;
-      document.getElementById("question-text").textContent = current.question;
-
-      const optionsContainer = document.getElementById("options-container");
-      const feedbackBox = document.getElementById("feedback-box");
