@@ -5,14 +5,14 @@ let RAW_CASES = [], sessionCases = [], currentIndex = 0, score = 0, timerInterva
 fetch("cases.json")
   .then(r => r.json())
   .then(data => { RAW_CASES = data; })
-  .catch(() => { alert("Could not load cases.json. Make sure cases.json is in the same folder."); });
+  .catch(() => { alert("Could not load cases.json."); });
 
 function shuffleArray(arr) { const copy = [...arr]; for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; } return copy; }
 
 function playTone(type) { if (!useSound) return; try { const ctx = new (window.AudioContext || window.webkitAudioContext)(); const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.connect(gain); gain.connect(ctx.destination); if (type === "correct") { osc.frequency.setValueAtTime(523.25, ctx.currentTime); osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1); gain.gain.setValueAtTime(0.15, ctx.currentTime); osc.start(); osc.stop(ctx.currentTime + 0.25); } else { osc.type = "sawtooth"; osc.frequency.setValueAtTime(180, ctx.currentTime); gain.gain.setValueAtTime(0.12, ctx.currentTime); osc.start(); osc.stop(ctx.currentTime + 0.25); } } catch (e) {} }
 
 function startInvestigation() {
-  if (!RAW_CASES.length) { alert("Cases are still loading or cases.json is missing."); return; }
+  if (!RAW_CASES.length) { alert("Cases are still loading. Wait 2 seconds and tap again."); return; }
   const nameVal = document.getElementById("student-name").value.trim();
   const classVal = document.getElementById("student-class").value;
   const regError = document.getElementById("reg-error");
@@ -48,7 +48,6 @@ function recordAnswer(selectedText, isCorrect, statusLabel) {
 }
 
 function saveSessionToLocalStorage() { try { const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); localStorage.setItem(STORAGE_KEY, JSON.stringify(existing.concat(currentSessionLog))); } catch (e) {} }
-
 function handleTimeout() {
   const current = sessionCases[currentIndex]; const allBtns = document.querySelectorAll(".option-btn");
   allBtns.forEach(b => b.disabled = true); allBtns[current.answer].classList.add("correct"); playTone("wrong");
@@ -105,3 +104,15 @@ function renderDashboardTable() {
   const filtered = selectedStudent === "ALL" ? allLogs : allLogs.filter(item => item.studentName === selectedStudent);
   const tbody = document.getElementById("log-table-body"); tbody.innerHTML = "";
   if (filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">No student records saved yet.</td></tr>`; return; }
+  filtered.forEach(entry => { const tr = document.createElement("tr"); tr.innerHTML = `<td><strong>${entry.studentName}</strong></td><td>${entry.studentClass || "-"}</td><td>${entry.skill}</td><td>${entry.studentAnswer}</td><td>${entry.correctAnswer}</td><td class="${entry.isCorrect ? 'status-pass' : 'status-fail'}">${entry.status}</td><td>${entry.timeTaken}</td>`; tbody.appendChild(tr); });
+}
+
+function downloadClassCSV() {
+  const allLogs = getSavedLogs(); if (allLogs.length === 0) { alert("No records available to export yet."); return; }
+  const headers = ["Student Name", "Class", "Timestamp", "Skill", "Question", "Student Answer", "Correct Answer", "Result", "Time Taken"];
+  const rows = allLogs.map(e => [`"${e.studentName.replace(/"/g,'""')}"`, `"${(e.studentClass||"").replace(/"/g,'""')}"`, `"${e.timestamp}"`, `"${e.skill.replace(/"/g,'""')}"`, `"${e.question.replace(/"/g,'""')}"`, `"${e.studentAnswer.replace(/"/g,'""')}"`, `"${e.correctAnswer.replace(/"/g,'""')}"`, e.status, e.timeTaken]);
+  const blob = new Blob([[headers.join(","), ...rows.map(r => r.join(","))].join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob); const link = document.createElement("a"); link.href = url; link.download = `detective_zen_registry_${new Date().toISOString().slice(0,10)}.csv`; link.click(); URL.revokeObjectURL(url);
+}
+
+function clearAllHistory() { if (confirm("Delete all saved student records from this browser?")) { localStorage.removeItem(STORAGE_KEY); populateStudentFilter(); renderDashboardTable(); } }
