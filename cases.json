@@ -1,0 +1,132 @@
+[
+  {
+    "skill": "Context Clues (Vocabulary)",
+    "story": "Detective Zen examined the muddy footprints leading away from the museum vault. 'The culprit was clearly <strong>furtive</strong>,' Zen whispered, 'moving silently behind the marble pillars so the security cameras wouldn't spot them.'",
+    "question": "Based on the clues in the sentence, what does the word 'furtive' mean?",
+    "options": [
+      "Loud and clumsy",
+      "Secretive and trying to avoid notice",
+      "Confused and lost",
+      "Fast and energetic"
+    ],
+    "answer": 1,
+    "explanation": "Moving silently behind pillars to avoid cameras shows secretive, sneaky behavior."
+  },
+  {
+    "skill": "Grammar: Subject-Verb Agreement",
+    "story": "At the train station, Detective Zen found a torn note dropped by the suspect. Only one of the four sentences on the note used proper grammar—proving which suspect wrote it.",
+    "question": "Which sentence uses correct subject-verb agreement?",
+    "options": [
+      "Neither the guards nor the manager were at the desk.",
+      "The box of stolen jewels were hidden under the bench.",
+      "Each of the suspects has an alibi for midnight.",
+      "The team of detectives are searching the alley."
+    ],
+    "answer": 2,
+    "explanation": "'Each' is a singular indefinite pronoun, so it requires the singular verb 'has'."
+  },
+  {
+    "skill": "Figurative Language",
+    "story": "Zen interviewed a nervous witness at the harbor. 'When the alarm rang,' the witness said, 'the thief became a shadow and vanished into the fog.'",
+    "question": "Which type of figurative language is used in the phrase 'the thief became a shadow'?",
+    "options": [
+      "Simile",
+      "Metaphor",
+      "Personification",
+      "Hyperbole"
+    ],
+    "answer": 1,
+    "explanation": "A metaphor directly compares two things (the thief and a shadow) without using 'like' or 'as'."
+  },
+  {
+    "skill": "Reading Inference",
+    "story": "Inside the suspect's apartment, Detective Zen noticed a half-eaten bowl of melting ice cream on the counter, a steaming mug of tea, and the back window swinging wide open into the rain.",
+    "question": "What can Detective Zen most logically infer from these clues?",
+    "options": [
+      "The suspect left the apartment days ago.",
+      "The suspect left in a sudden hurry just moments ago.",
+      "The suspect was planning a dinner party.",
+      "The suspect broke in from outside."
+    ],
+    "answer": 1,
+    "explanation": "Melting ice cream and steaming tea indicate the suspect was just there and fled quickly."
+  },
+  {
+    "skill": "Punctuation & Dialogue",
+    "story": "To unlock the final safe, Detective Zen had to enter a pass-phrase written with completely accurate dialogue punctuation.",
+    "question": "Which sentence is punctuated correctly?",
+    "options": [
+      "\"Watch your step\" warned Detective Zen, \"the floor is slippery.\"",
+      "\"Watch your step,\" warned Detective Zen, \"the floor is slippery.\"",
+      "\"Watch your step,\" warned Detective Zen \"the floor is slippery.\"",
+      "\"Watch your step\" warned Detective Zen \"the floor is slippery.\""
+    ],
+    "answer": 1,
+    "explanation": "A comma belongs inside the first quotation mark before the dialogue tag, and another comma follows 'Zen'."
+  },
+  {
+    "skill": "Prefixes & Roots",
+    "story": "The hacker left a coded message on the library computer: 'My actions are <strong>irreversible</strong>; you cannot undo what has been done.'",
+    "question": "What does the prefix 'ir-' do to the root word 'reversible'?",
+    "options": [
+      "It makes it mean 'able to be reversed again'",
+      "It changes the meaning to 'not able to be reversed'",
+      "It turns the word into a past-tense verb",
+      "It means 'reversed very quickly'"
+    ],
+    "answer": 1,
+    "explanation": "The prefix 'ir-' means 'not' (a form of 'in-' used before words starting with 'r')."
+  },
+  {
+    "skill": "Pronoun-Antecedent Agreement",
+    "story": "Detective Zen checked the witness statements from the science fair. One statement had clear, accurate pronoun agreement.",
+    "question": "Which sentence uses the correct pronoun to match its antecedent?",
+    "options": [
+      "Every student in the lab had to show their badge.",
+      "Someone left their umbrella near the trophy case.",
+      "Both of the witnesses gave his or her testimony.",
+      "The jury reached its verdict after two hours."
+    ],
+    "answer": 3,
+    "explanation": "'Jury' is a collective noun acting as a single unit, so the singular pronoun 'its' is correct."
+  },
+  {
+    "skill": "Author's Tone",
+    "story": "Zen read a diary entry found in the attic: 'Another grey morning. The clock ticks endlessly as dust settles over my forgotten trophies.'",
+    "question": "Which word best describes the tone of this diary entry?",
+    "options": [
+      "Cheerful and optimistic",
+      "Melancholy and gloomy",
+      "Humorous and playful",
+      "Angry and aggressive"
+    ],
+    "answer": 1,
+    "explanation": "Words like 'grey,' 'endlessly,' and 'forgotten' create a sad, gloomy (melancholy) tone."
+  },
+  {
+    "skill": "Sentence Structure",
+    "story": "To crack the cipher on the envelope, Zen needed to identify a complex sentence among the decoy clues.",
+    "question": "Which of the following is a complex sentence?",
+    "options": [
+      "Detective Zen searched the room and found the key.",
+      "The rain poured down, so we stayed inside the station.",
+      "Although the lock was rusty, the brass key turned smoothly.",
+      "The footprints led to the dock."
+    ],
+    "answer": 2,
+    "explanation": "A complex sentence joins a dependent clause ('Although the lock was rusty') with an independent clause."
+  },
+  {
+    "skill": "Connotation vs. Denotation",
+    "story": "Two witnesses described the same suspect. Witness A called him 'thrifty,' while Witness B called him 'stingy.'",
+    "question": "How do the words 'thrifty' and 'stingy' differ?",
+    "options": [
+      "They have completely opposite dictionary definitions.",
+      "'Thrifty' has a positive connotation, while 'stingy' has a negative connotation.",
+      "'Stingy' is a verb, while 'thrifty' is a noun.",
+      "They are antonyms that mean generous and greedy."
+    ],
+    "answer": 1,
+    "explanation": "Both words share a similar denotation (careful with money), but 'thrifty' sounds smart while 'stingy' sounds selfish."
+  }
+]
