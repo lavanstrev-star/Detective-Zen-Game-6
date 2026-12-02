@@ -78,11 +78,8 @@ th,td{padding:8px;border-bottom:1px solid #2b344d;text-align:left}
 </div>
 
 <script>
-function showPin(){$("pinIn").value=""; show("pinView");}
-function checkPin(){
-  if($("pinIn").value.trim()===PIN){hide("pinView"); renderLogs(); show("logView");}
-  else alert("Wrong PIN (use 1234)");
-}
+const T_USER="admin", T_PASS="ZenTeacher2026", KEY="zen_logs_v3";
+
 
 const CASES=[
   {s:"Context Clues",t:"The thief was <b>furtive</b>, hiding behind marble pillars so cameras wouldn't spot him.",q:"What does 'furtive' mean?",o:["Loud and clumsy","Secretive and sneaky","Lost and confused","Fast and energetic"],a:1,e:"Hiding behind pillars to avoid cameras shows secretive behavior."},
@@ -143,11 +140,12 @@ function nextQ(){
   else{hide("playView"); $("hud").textContent=""; $("endSummary").textContent=`${sName} (${sClass}) scored ${score} out of ${deck.length}!`; show("endView");}
 }
 function resetGame(){hide("endView"); $("sName").value=""; show("regView");}
-function showPin(){$("pinIn").value=""; show("pinView");}
+function showPin(){$("tUser").value=""; $("pinIn").value=""; show("pinView");}
 function checkPin(){
-  if($("pinIn").value.trim()===PIN){hide("pinView"); renderLogs(); show("logView");}
-  else alert("Wrong PIN (use 1234)");
+  if($("tUser").value.trim()===T_USER && $("pinIn").value.trim()===T_PASS){hide("pinView"); renderLogs(); show("logView");}
+  else alert("Invalid teacher credentials.");
 }
+
 function renderLogs(){
   const logs=JSON.parse(localStorage.getItem(KEY)||"[]");
   $("logBody").innerHTML=logs.length?logs.map(l=>`<tr><td>${l.name}</td><td>${l.cls}</td><td>${l.skill}</td><td>${l.ans}</td><td style="color:${l.res==='Correct'?'#2ecc71':'#e74c3c'}">${l.res}</td></tr>`).join(""):"<tr><td colspan='5'>No records yet.</td></tr>";
