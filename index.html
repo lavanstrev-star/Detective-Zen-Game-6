@@ -132,3 +132,54 @@
       <div class="story-box" id="story-text"></div>
       <div class="question" id="question-text"></div>
       <div class="options" id="options-container"></div>
+              <button type="button" class="danger-btn" onclick="clearAllHistory()">🗑️ Clear Records</button>
+      </div>
+    </div>
+    <div class="start-screen" id="start-screen">
+      <h2>Detective Registration</h2>
+      <p>Register below to start your Grade 6 English investigation.</p>
+      <div class="reg-form">
+        <div class="input-group">
+          <label for="student-name">Student Full Name *</label>
+          <input type="text" id="student-name" placeholder="Enter your full name" />
+        </div>
+        <div class="input-group">
+          <label for="student-class">Grade / Section *</label>
+          <select id="student-class">
+            <option value="Grade 6A">Grade 6A</option>
+            <option value="Grade 6B">Grade 6B</option>
+            <option value="Grade 6C">Grade 6C</option>
+            <option value="Grade 6D">Grade 6D</option>
+          </select>
+        </div>
+        <div class="error-msg" id="reg-error">Please enter your full name to register.</div>
+      </div>
+      <div class="controls-row">
+        <label class="toggle"><input type="checkbox" id="shuffle-toggle" checked /> Shuffle Cases</label>
+        <label class="toggle"><input type="checkbox" id="timer-toggle" checked /> 30s Timer</label>
+        <label class="toggle"><input type="checkbox" id="sound-toggle" checked /> Sound</label>
+      </div>
+      <button type="button" class="primary-btn" onclick="startInvestigation()">Register & Start Investigation</button>
+    </div>
+    <div id="game-area" style="display:none;">
+      <div class="case-tag" id="skill-tag">Skill</div>
+      <div class="story-box" id="story-text"></div>
+      <div class="question" id="question-text"></div>
+      <div class="options" id="options-container"></div>
+      <div class="feedback" id="feedback-box"></div>
+      <button type="button" class="primary-btn" id="next-btn" style="display:none;" onclick="nextCase()">Next Clue →</button>
+    </div>
+    <div class="end-screen" id="end-screen" style="display:none;">
+      <h2>Shift Complete!</h2>
+      <div class="rank-badge" id="rank-display">Rank: Master Sleuth</div>
+      <p id="final-summary"></p>
+      <div>
+        <button type="button" class="primary-btn" onclick="restartGame()">🔄 Register Next Student</button>
+        <button type="button" class="secondary-btn" onclick="openPinModal()">🔒 Teacher Portal</button>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
+
