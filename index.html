@@ -63,15 +63,16 @@
     .badge.timer-warn { background: rgba(231, 76, 60, 0.25); color: #ff7675; }
 
     .teacher-top-btn {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid #3a4666;
-      padding: 6px 12px;
+      background: #262f45;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 7px 14px;
       border-radius: 20px;
       font-size: 0.85rem;
+      font-weight: bold;
       cursor: pointer;
     }
-    .teacher-top-btn:hover { color: var(--accent); border-color: var(--accent); }
+    .teacher-top-btn:hover { background: rgba(245, 185, 66, 0.15); }
 
     .start-screen, .end-screen { text-align: center; padding: 16px 10px; }
     .start-screen h2, .end-screen h2 { color: var(--accent); font-size: 1.8rem; margin-top: 0; }
@@ -184,7 +185,7 @@
     .primary-btn, .secondary-btn, .danger-btn {
       margin-top: 14px;
       border: none;
-      padding: 11px 20px;
+      padding: 12px 22px;
       font-size: 0.95rem;
       font-weight: bold;
       border-radius: 8px;
@@ -222,7 +223,7 @@
       margin: 10px 0;
     }
 
-    /* Teacher Dashboard */
+    /* Teacher Dashboard & PIN Modal */
     .teacher-dashboard {
       margin-top: 20px;
       text-align: left;
@@ -231,6 +232,28 @@
       padding: 20px;
       border: 1px solid #2b344d;
       display: none;
+    }
+
+    .pin-box {
+      background: #151a27;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 16px;
+      text-align: center;
+      display: none;
+    }
+
+    .pin-box input {
+      padding: 10px;
+      font-size: 1.1rem;
+      width: 140px;
+      text-align: center;
+      border-radius: 6px;
+      border: 1px solid #3a4666;
+      background: #1c2233;
+      color: var(--text);
+      margin-right: 8px;
     }
 
     .dashboard-header {
@@ -292,9 +315,19 @@
           <span class="badge" id="score-counter">Clues: 0</span>
           <span class="badge" id="timer-badge">⏱️ 30s</span>
         </div>
-        <button class="teacher-top-btn" onclick="openTeacherDashboard()">🔒 Teacher Log</button>
+        <button class="teacher-top-btn" id="open-pin-btn">🔒 Teacher Log (PIN: 1234)</button>
       </div>
     </header>
+
+    <!-- Inline Teacher PIN Box (No browser popup blockers!) -->
+    <div class="pin-box" id="pin-box">
+      <h3 style="margin-top:0; color:var(--accent);">Teacher Access</h3>
+      <p style="color:var(--muted); font-size:0.9rem;">Enter 4-digit PIN (default: <strong>1234</strong>)</p>
+      <input type="password" id="pin-input" maxlength="4" placeholder="••••" />
+      <button class="primary-btn" style="margin-top:0;" id="verify-pin-btn">Unlock</button>
+      <button class="secondary-btn" style="margin-top:0;" id="cancel-pin-btn">Cancel</button>
+      <p id="pin-error" style="color:#ff7675; font-size:0.85rem; margin-bottom:0; display:none;">Incorrect PIN. Try 1234.</p>
+    </div>
 
     <!-- Start Screen -->
     <div class="start-screen" id="start-screen">
@@ -306,7 +339,7 @@
 
       <div class="name-input-group">
         <label for="student-name">Student Full Name</label>
-        <input type="text" id="student-name" placeholder="e.g., Maya Haddad" required />
+        <input type="text" id="student-name" placeholder="e.g., Maya Haddad" />
       </div>
 
       <div class="controls-row">
@@ -323,36 +356,9 @@
           Sound Effects
         </label>
       </div>
-      <button class="primary-btn" id="start-btn" disabled>Loading Case Files...</button>
+      <button class="primary-btn" id="start-btn">Start Investigation</button>
     </div>
 
     <!-- Active Game Area -->
     <div id="game-area" style="display:none;">
       <div class="case-tag" id="skill-tag">Skill</div>
-      <div class="story-box" id="story-text"></div>
-      <div class="question" id="question-text"></div>
-      <div class="options" id="options-container"></div>
-      <div class="feedback" id="feedback-box"></div>
-      <button class="primary-btn" id="next-btn" style="display:none;">Next Clue →</button>
-    </div>
-
-    <!-- End Screen -->
-    <div class="end-screen" id="end-screen" style="display:none;">
-      <h2>Shift Complete!</h2>
-      <div class="rank-badge" id="rank-display">Rank: Master Sleuth</div>
-      <p id="final-summary"></p>
-
-      <div>
-        <button class="primary-btn" onclick="restartGame()">🔄 Next Student / Play Again</button>
-        <button class="secondary-btn" onclick="openTeacherDashboard()">🔒 Teacher Log (PIN)</button>
-      </div>
-    </div>
-
-    <!-- PIN-Protected Teacher Dashboard -->
-    <div class="teacher-dashboard" id="teacher-dashboard">
-      <div class="dashboard-header">
-        <h3>📋 Classroom Case Records</h3>
-        <div>
-          <select id="student-filter" class="student-filter" onchange="renderDashboardTable()">
-            <option value="ALL">All Students</option>
-          </select>
