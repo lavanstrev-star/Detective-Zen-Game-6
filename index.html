@@ -31,7 +31,7 @@
 
     .container {
       width: 100%;
-      max-width: 780px;
+      max-width: 820px;
       background: var(--card);
       border-radius: 14px;
       padding: 28px;
@@ -52,7 +52,7 @@
 
     h1 { margin: 0; font-size: 1.6rem; color: var(--accent); }
 
-    .stats { display: flex; gap: 10px; font-weight: bold; font-size: 0.9rem; flex-wrap: wrap; }
+    .stats { display: flex; gap: 10px; font-weight: bold; font-size: 0.9rem; flex-wrap: wrap; align-items: center; }
 
     .badge {
       background: #273047;
@@ -61,6 +61,17 @@
     }
 
     .badge.timer-warn { background: rgba(231, 76, 60, 0.25); color: #ff7675; }
+
+    .teacher-top-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid #3a4666;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .teacher-top-btn:hover { color: var(--accent); border-color: var(--accent); }
 
     .start-screen, .end-screen { text-align: center; padding: 16px 10px; }
     .start-screen h2, .end-screen h2 { color: var(--accent); font-size: 1.8rem; margin-top: 0; }
@@ -89,15 +100,12 @@
       font-size: 1rem;
     }
 
-    .name-input-group input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
+    .name-input-group input:focus { outline: none; border-color: var(--accent); }
 
     .controls-row {
       display: flex;
       justify-content: center;
-      gap: 16px;
+      gap: 14px;
       margin-bottom: 24px;
       flex-wrap: wrap;
     }
@@ -173,10 +181,10 @@
     .feedback.good { background: rgba(46, 204, 113, 0.15); border: 1px solid var(--correct); }
     .feedback.bad { background: rgba(231, 76, 60, 0.15); border: 1px solid var(--wrong); }
 
-    .primary-btn, .secondary-btn {
-      margin-top: 16px;
+    .primary-btn, .secondary-btn, .danger-btn {
+      margin-top: 14px;
       border: none;
-      padding: 12px 22px;
+      padding: 11px 20px;
       font-size: 0.95rem;
       font-weight: bold;
       border-radius: 8px;
@@ -190,9 +198,17 @@
       background: #2b354f;
       color: var(--text);
       border: 1px solid #3f4d73;
-      margin-left: 8px;
+      margin-left: 6px;
     }
     .secondary-btn:hover { background: #364261; }
+
+    .danger-btn {
+      background: rgba(231, 76, 60, 0.2);
+      color: #ff7675;
+      border: 1px solid var(--wrong);
+      margin-left: 6px;
+    }
+    .danger-btn:hover { background: rgba(231, 76, 60, 0.35); }
 
     .rank-badge {
       display: inline-block;
@@ -206,41 +222,49 @@
       margin: 10px 0;
     }
 
-    /* Teacher Log Table */
-    .teacher-log {
-      margin-top: 24px;
+    /* Teacher Dashboard */
+    .teacher-dashboard {
+      margin-top: 20px;
       text-align: left;
       background: #151a27;
       border-radius: 10px;
-      padding: 18px;
+      padding: 20px;
       border: 1px solid #2b344d;
       display: none;
     }
 
-    .teacher-log h3 {
-      margin-top: 0;
-      color: var(--accent);
-      font-size: 1.15rem;
+    .dashboard-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
+      border-bottom: 1px solid #262f45;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .log-table-wrapper {
-      overflow-x: auto;
+    .dashboard-header h3 { margin: 0; color: var(--accent); font-size: 1.2rem; }
+
+    .student-filter {
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #262f45;
+      color: var(--text);
+      border: 1px solid #3a4666;
+      font-size: 0.9rem;
     }
+
+    .log-table-wrapper { overflow-x: auto; max-height: 400px; overflow-y: auto; }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
-      margin-top: 10px;
+      font-size: 0.88rem;
     }
 
     th, td {
-      padding: 10px 12px;
+      padding: 10px;
       border-bottom: 1px solid #262f45;
       vertical-align: top;
     }
@@ -249,7 +273,8 @@
       background: #1f2638;
       color: var(--muted);
       text-align: left;
-      font-weight: 600;
+      position: sticky;
+      top: 0;
     }
 
     .status-pass { color: var(--correct); font-weight: bold; }
@@ -260,11 +285,14 @@
   <div class="container">
     <header>
       <h1>🕵️ Detective Zen</h1>
-      <div class="stats" id="hud" style="display:none;">
-        <span class="badge" id="student-badge">Detective</span>
-        <span class="badge" id="case-counter">Case 1 / 10</span>
-        <span class="badge" id="score-counter">Clues: 0</span>
-        <span class="badge" id="timer-badge">⏱️ 30s</span>
+      <div class="stats">
+        <div id="hud" style="display:none; gap:8px; flex-wrap:wrap;">
+          <span class="badge" id="student-badge">Detective</span>
+          <span class="badge" id="case-counter">Case 1 / 10</span>
+          <span class="badge" id="score-counter">Clues: 0</span>
+          <span class="badge" id="timer-badge">⏱️ 30s</span>
+        </div>
+        <button class="teacher-top-btn" onclick="openTeacherDashboard()">🔒 Teacher Log</button>
       </div>
     </header>
 
@@ -272,8 +300,8 @@
     <div class="start-screen" id="start-screen">
       <h2>Welcome to the Agency!</h2>
       <p>
-        Enter your name to begin your Grade 6 English investigation. Your answers will be logged
-        for your teacher's case review at the end of the shift.
+        Enter your name to begin your Grade 6 English investigation. Cases are shuffled for every
+        detective, and your results are saved for your teacher's review.
       </p>
 
       <div class="name-input-group">
@@ -282,6 +310,10 @@
       </div>
 
       <div class="controls-row">
+        <label class="toggle">
+          <input type="checkbox" id="shuffle-toggle" checked />
+          Shuffle Cases & Options
+        </label>
         <label class="toggle">
           <input type="checkbox" id="timer-toggle" checked />
           30s Case Timer
@@ -304,60 +336,23 @@
       <button class="primary-btn" id="next-btn" style="display:none;">Next Clue →</button>
     </div>
 
-    <!-- End Screen & Teacher Log -->
+    <!-- End Screen -->
     <div class="end-screen" id="end-screen" style="display:none;">
       <h2>Shift Complete!</h2>
       <div class="rank-badge" id="rank-display">Rank: Master Sleuth</div>
       <p id="final-summary"></p>
 
       <div>
-        <button class="primary-btn" onclick="toggleTeacherLog()">📋 View Teacher Log</button>
-        <button class="secondary-btn" onclick="downloadCSV()">⬇️ Download CSV Report</button>
-        <button class="secondary-btn" onclick="restartGame()">🔄 New Student / Play Again</button>
-      </div>
-
-      <div class="teacher-log" id="teacher-log">
-        <h3>
-          <span>Teacher Case Log — <span id="log-student-name"></span></span>
-          <span style="font-size:0.85rem; color:var(--muted);" id="log-timestamp"></span>
-        </h3>
-        <div class="log-table-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Skill</th>
-                <th>Student Answer</th>
-                <th>Correct Answer</th>
-                <th>Result</th>
-                <th>Time</th>
-              </tr>
-            </thead>
-            <tbody id="log-table-body"></tbody>
-          </table>
-        </div>
+        <button class="primary-btn" onclick="restartGame()">🔄 Next Student / Play Again</button>
+        <button class="secondary-btn" onclick="openTeacherDashboard()">🔒 Teacher Log (PIN)</button>
       </div>
     </div>
-  </div>
 
-  <script>
-    let cases = [];
-    let currentIndex = 0;
-    let score = 0;
-    let timerInterval = null;
-    let timeLeft = 30;
-    let questionStartTime = 0;
-    let useTimer = true;
-    let useSound = true;
-    let studentName = "Student";
-    let studentLog = [];
-
-    const startScreen = document.getElementById("start-screen");
-    const gameArea = document.getElementById("game-area");
-    const endScreen = document.getElementById("end-screen");
-    const hud = document.getElementById("hud");
-    const startBtn = document.getElementById("start-btn");
-    const timerBadge = document.getElementById("timer-badge");
-
-    function playTone(type) {
-      if (!useSound) return;
+    <!-- PIN-Protected Teacher Dashboard -->
+    <div class="teacher-dashboard" id="teacher-dashboard">
+      <div class="dashboard-header">
+        <h3>📋 Classroom Case Records</h3>
+        <div>
+          <select id="student-filter" class="student-filter" onchange="renderDashboardTable()">
+            <option value="ALL">All Students</option>
+          </select>
