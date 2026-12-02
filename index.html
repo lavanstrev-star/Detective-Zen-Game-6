@@ -5,26 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Detective Zen — Grade 6 English Mystery</title>
   <style>
-    :root { --bg: #121622; --card: #1c2233; --accent: #f5b942; --accent-hover: #ffca5c; --text: #eef2f7; --muted: #9aa5b8; --correct: #2ecc71; --wrong: #e74c3c; }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    :root { --bg: #121622; --card: #1c2233; --accent: #f5b942; --text: #eef2f7; --muted: #9aa5b8; --correct: #2ecc71; --wrong: #e74c3c; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
-    .container { width: 100%; max-width: 820px; background: var(--card); border-radius: 14px; padding: 24px; box-shadow: 0 12px 30px rgba(0,0,0,0.45); border: 1px solid #2b344d; }
+    .container { width: 100%; max-width: 820px; background: var(--card); border-radius: 14px; padding: 24px; border: 1px solid #2b344d; }
     header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #2b344d; padding-bottom: 16px; margin-bottom: 20px; }
     h1 { margin: 0; font-size: 1.5rem; color: var(--accent); }
     .stats { display: flex; gap: 8px; font-weight: bold; font-size: 0.85rem; flex-wrap: wrap; align-items: center; }
     .badge { background: #273047; padding: 6px 12px; border-radius: 20px; }
     .badge.timer-warn { background: rgba(231,76,60,0.25); color: #ff7675; }
     .teacher-top-btn { background: #262f45; color: var(--text); border: 1px solid #3f4d73; padding: 8px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
-    .teacher-top-btn:hover { border-color: var(--accent); color: var(--accent); }
     .start-screen, .end-screen { text-align: center; padding: 10px 6px; }
     .start-screen h2, .end-screen h2 { color: var(--accent); font-size: 1.65rem; margin-top: 0; }
     .start-screen p { color: var(--muted); line-height: 1.5; max-width: 540px; margin: 0 auto 20px; font-size: 0.95rem; }
     .reg-form { margin: 0 auto 20px; max-width: 380px; text-align: left; background: #151a27; padding: 18px; border-radius: 10px; border: 1px solid #2b344d; }
     .input-group { margin-bottom: 14px; }
-    .input-group:last-child { margin-bottom: 0; }
     .input-group label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
     .input-group input, .input-group select { width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid #3a4666; background: #1c2233; color: var(--text); font-size: 1rem; }
-    .input-group input:focus, .input-group select:focus { outline: none; border-color: var(--accent); }
     .controls-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
     label.toggle { background: #262f45; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; }
     .case-tag { display: inline-block; background: rgba(245,185,66,0.15); color: var(--accent); padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; margin-bottom: 10px; text-transform: uppercase; }
@@ -32,8 +29,7 @@
     .story-box strong { color: var(--accent); }
     .question { font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; }
     .options { display: grid; gap: 10px; }
-    button.option-btn { background: #262f45; color: var(--text); border: 2px solid transparent; border-radius: 8px; padding: 14px 16px; text-align: left; font-size: 0.98rem; cursor: pointer; transition: all 0.2s ease; }
-    button.option-btn:hover:not(:disabled) { background: #303b57; border-color: var(--accent); }
+    button.option-btn { background: #262f45; color: var(--text); border: 2px solid transparent; border-radius: 8px; padding: 14px 16px; text-align: left; font-size: 0.98rem; cursor: pointer; }
     button.option-btn.correct { background: rgba(46,204,113,0.2); border-color: var(--correct); }
     button.option-btn.wrong { background: rgba(231,76,60,0.2); border-color: var(--wrong); }
     .feedback { margin-top: 16px; padding: 14px; border-radius: 8px; display: none; line-height: 1.5; }
@@ -42,7 +38,6 @@
     .feedback.bad { background: rgba(231,76,60,0.15); border: 1px solid var(--wrong); }
     .primary-btn, .secondary-btn, .danger-btn { margin-top: 12px; border: none; padding: 12px 22px; font-size: 0.95rem; font-weight: bold; border-radius: 8px; cursor: pointer; }
     .primary-btn { background: var(--accent); color: #121622; }
-    .primary-btn:hover { background: var(--accent-hover); }
     .secondary-btn { background: #2b354f; color: var(--text); border: 1px solid #3f4d73; margin-left: 6px; }
     .danger-btn { background: rgba(231,76,60,0.2); color: #ff7675; border: 1px solid var(--wrong); margin-left: 6px; }
     .rank-badge { display: inline-block; background: rgba(245,185,66,0.2); border: 1px solid var(--accent); color: var(--accent); padding: 10px 20px; border-radius: 10px; font-size: 1.15rem; font-weight: bold; margin: 10px 0; }
@@ -108,7 +103,7 @@
     </div>
     <div class="start-screen" id="start-screen">
       <h2>Detective Registration</h2>
-      <p>Register below to start your Grade 6 English investigation. Every case and answer choice is shuffled, and your completed report is logged for your teacher.</p>
+      <p>Register below to start your Grade 6 English investigation.</p>
       <div class="reg-form">
         <div class="input-group">
           <label for="student-name">Student Full Name *</label>
@@ -126,3 +121,14 @@
         <div class="error-msg" id="reg-error">Please enter your full name to register.</div>
       </div>
       <div class="controls-row">
+        <label class="toggle"><input type="checkbox" id="shuffle-toggle" checked /> Shuffle Cases</label>
+        <label class="toggle"><input type="checkbox" id="timer-toggle" checked /> 30s Timer</label>
+        <label class="toggle"><input type="checkbox" id="sound-toggle" checked /> Sound</label>
+      </div>
+      <button type="button" class="primary-btn" onclick="startInvestigation()">Register & Start Investigation</button>
+    </div>
+    <div id="game-area" style="display:none;">
+      <div class="case-tag" id="skill-tag">Skill</div>
+      <div class="story-box" id="story-text"></div>
+      <div class="question" id="question-text"></div>
+      <div class="options" id="options-container"></div>
