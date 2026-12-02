@@ -26,7 +26,7 @@
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      padding: 20px;
+      padding: 16px;
     }
 
     .container {
@@ -34,7 +34,7 @@
       max-width: 820px;
       background: var(--card);
       border-radius: 14px;
-      padding: 28px;
+      padding: 24px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
       border: 1px solid #2b344d;
     }
@@ -50,9 +50,9 @@
       margin-bottom: 20px;
     }
 
-    h1 { margin: 0; font-size: 1.6rem; color: var(--accent); }
+    h1 { margin: 0; font-size: 1.5rem; color: var(--accent); }
 
-    .stats { display: flex; gap: 10px; font-weight: bold; font-size: 0.9rem; flex-wrap: wrap; align-items: center; }
+    .stats { display: flex; gap: 8px; font-weight: bold; font-size: 0.85rem; flex-wrap: wrap; align-items: center; }
 
     .badge {
       background: #273047;
@@ -64,62 +64,70 @@
 
     .teacher-top-btn {
       background: #262f45;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 7px 14px;
+      color: var(--text);
+      border: 1px solid #3f4d73;
+      padding: 8px 14px;
       border-radius: 20px;
       font-size: 0.85rem;
-      font-weight: bold;
+      font-weight: 600;
       cursor: pointer;
     }
-    .teacher-top-btn:hover { background: rgba(245, 185, 66, 0.15); }
+    .teacher-top-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-    .start-screen, .end-screen { text-align: center; padding: 16px 10px; }
-    .start-screen h2, .end-screen h2 { color: var(--accent); font-size: 1.8rem; margin-top: 0; }
-    .start-screen p { color: var(--muted); line-height: 1.6; max-width: 540px; margin: 0 auto 20px; }
+    .start-screen, .end-screen { text-align: center; padding: 10px 6px; }
+    .start-screen h2, .end-screen h2 { color: var(--accent); font-size: 1.65rem; margin-top: 0; }
+    .start-screen p { color: var(--muted); line-height: 1.5; max-width: 540px; margin: 0 auto 20px; font-size: 0.95rem; }
 
-    .name-input-group {
+    .reg-form {
       margin: 0 auto 20px;
-      max-width: 340px;
+      max-width: 380px;
       text-align: left;
+      background: #151a27;
+      padding: 18px;
+      border-radius: 10px;
+      border: 1px solid #2b344d;
     }
 
-    .name-input-group label {
+    .input-group { margin-bottom: 14px; }
+    .input-group:last-child { margin-bottom: 0; }
+
+    .input-group label {
       display: block;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: var(--muted);
       margin-bottom: 6px;
+      font-weight: 600;
     }
 
-    .name-input-group input {
+    .input-group input, .input-group select {
       width: 100%;
-      padding: 12px;
+      padding: 11px 12px;
       border-radius: 8px;
       border: 1px solid #3a4666;
-      background: #151a27;
+      background: #1c2233;
       color: var(--text);
       font-size: 1rem;
     }
 
-    .name-input-group input:focus { outline: none; border-color: var(--accent); }
+    .input-group input:focus, .input-group select:focus { outline: none; border-color: var(--accent); }
 
     .controls-row {
       display: flex;
       justify-content: center;
-      gap: 14px;
-      margin-bottom: 24px;
+      gap: 10px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
     }
 
     label.toggle {
       background: #262f45;
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .case-tag {
@@ -128,7 +136,7 @@
       color: var(--accent);
       padding: 4px 10px;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 600;
       margin-bottom: 10px;
       text-transform: uppercase;
@@ -141,14 +149,14 @@
       border-radius: 6px;
       line-height: 1.6;
       margin-bottom: 18px;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
     }
 
     .story-box strong { color: var(--accent); }
 
-    .question { font-size: 1.15rem; font-weight: 600; margin-bottom: 16px; }
+    .question { font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; }
 
-    .options { display: grid; gap: 12px; }
+    .options { display: grid; gap: 10px; }
 
     button.option-btn {
       background: #262f45;
@@ -157,7 +165,7 @@
       border-radius: 8px;
       padding: 14px 16px;
       text-align: left;
-      font-size: 1rem;
+      font-size: 0.98rem;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -171,7 +179,7 @@
     button.option-btn.wrong { background: rgba(231, 76, 60, 0.2); border-color: var(--wrong); }
 
     .feedback {
-      margin-top: 18px;
+      margin-top: 16px;
       padding: 14px;
       border-radius: 8px;
       display: none;
@@ -183,7 +191,7 @@
     .feedback.bad { background: rgba(231, 76, 60, 0.15); border: 1px solid var(--wrong); }
 
     .primary-btn, .secondary-btn, .danger-btn {
-      margin-top: 14px;
+      margin-top: 12px;
       border: none;
       padding: 12px 22px;
       font-size: 0.95rem;
@@ -209,7 +217,6 @@
       border: 1px solid var(--wrong);
       margin-left: 6px;
     }
-    .danger-btn:hover { background: rgba(231, 76, 60, 0.35); }
 
     .rank-badge {
       display: inline-block;
@@ -218,20 +225,9 @@
       color: var(--accent);
       padding: 10px 20px;
       border-radius: 10px;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: bold;
       margin: 10px 0;
-    }
-
-    /* Teacher Dashboard & PIN Modal */
-    .teacher-dashboard {
-      margin-top: 20px;
-      text-align: left;
-      background: #151a27;
-      border-radius: 10px;
-      padding: 20px;
-      border: 1px solid #2b344d;
-      display: none;
     }
 
     .pin-box {
@@ -239,7 +235,7 @@
       border: 1px solid var(--accent);
       border-radius: 10px;
       padding: 20px;
-      margin-top: 16px;
+      margin-bottom: 20px;
       text-align: center;
       display: none;
     }
@@ -256,6 +252,16 @@
       margin-right: 8px;
     }
 
+    .teacher-dashboard {
+      margin-top: 16px;
+      text-align: left;
+      background: #151a27;
+      border-radius: 10px;
+      padding: 18px;
+      border: 1px solid #2b344d;
+      display: none;
+    }
+
     .dashboard-header {
       display: flex;
       justify-content: space-between;
@@ -267,7 +273,7 @@
       margin-bottom: 14px;
     }
 
-    .dashboard-header h3 { margin: 0; color: var(--accent); font-size: 1.2rem; }
+    .dashboard-header h3 { margin: 0; color: var(--accent); font-size: 1.15rem; }
 
     .student-filter {
       padding: 8px 12px;
@@ -280,14 +286,10 @@
 
     .log-table-wrapper { overflow-x: auto; max-height: 400px; overflow-y: auto; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
 
     th, td {
-      padding: 10px;
+      padding: 9px;
       border-bottom: 1px solid #262f45;
       vertical-align: top;
     }
@@ -302,6 +304,7 @@
 
     .status-pass { color: var(--correct); font-weight: bold; }
     .status-fail { color: var(--wrong); font-weight: bold; }
+    .error-msg { color: #ff7675; font-size: 0.88rem; margin-top: 8px; display: none; }
   </style>
 </head>
 <body>
@@ -315,50 +318,43 @@
           <span class="badge" id="score-counter">Clues: 0</span>
           <span class="badge" id="timer-badge">⏱️ 30s</span>
         </div>
-        <button class="teacher-top-btn" id="open-pin-btn">🔒 Teacher Log (PIN: 1234)</button>
+        <button type="button" class="teacher-top-btn" onclick="openPinModal()">🔒 Teacher Portal</button>
       </div>
     </header>
 
-    <!-- Inline Teacher PIN Box -->
     <div class="pin-box" id="pin-box">
-      <h3 style="margin-top:0; color:var(--accent);">Teacher Access</h3>
-      <p style="color:var(--muted); font-size:0.9rem;">Enter 4-digit PIN (default: <strong>1234</strong>)</p>
-      <input type="password" id="pin-input" maxlength="4" placeholder="••••" />
-      <button class="primary-btn" style="margin-top:0;" id="verify-pin-btn">Unlock</button>
-      <button class="secondary-btn" style="margin-top:0;" id="cancel-pin-btn">Cancel</button>
-      <p id="pin-error" style="color:#ff7675; font-size:0.85rem; margin-bottom:0; display:none;">Incorrect PIN. Try 1234.</p>
+      <h3 style="margin-top:0; color:var(--accent);">Teacher Portal Login</h3>
+      <p style="color:var(--muted); font-size:0.9rem;">Enter your 4-digit Teacher PIN to view student records.</p>
+      <input type="password" id="pin-input" inputmode="numeric" maxlength="4" placeholder="PIN" />
+      <button type="button" class="primary-btn" style="margin-top:0;" onclick="verifyTeacherPin()">Login</button>
+      <button type="button" class="secondary-btn" style="margin-top:0;" onclick="closePinModal()">Cancel</button>
+      <div class="error-msg" id="pin-error">Incorrect PIN. Please try again.</div>
     </div>
 
-    <!-- Start Screen -->
-    <div class="start-screen" id="start-screen">
-      <h2>Welcome to the Agency!</h2>
-      <p>
-        Enter your name to begin your Grade 6 English investigation. Cases are shuffled for every
-        detective, and your results are saved for your teacher's review.
-      </p>
-
-      <div class="name-input-group">
-        <label for="student-name">Student Full Name</label>
-        <input type="text" id="student-name" placeholder="e.g., Maya Haddad" />
+    <div class="teacher-dashboard" id="teacher-dashboard">
+      <div class="dashboard-header">
+        <h3>📋 Student Registry & Answer Log</h3>
+        <div>
+          <select id="student-filter" class="student-filter" onchange="renderDashboardTable()">
+            <option value="ALL">All Students</option>
+          </select>
+          <button type="button" class="secondary-btn" style="margin-top:0;" onclick="closeTeacherDashboard()">Close</button>
+        </div>
       </div>
 
-      <div class="controls-row">
-        <label class="toggle">
-          <input type="checkbox" id="shuffle-toggle" checked />
-          Shuffle Cases & Options
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="timer-toggle" checked />
-          30s Case Timer
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="sound-toggle" checked />
-          Sound Effects
-        </label>
+      <div class="log-table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Class</th>
+              <th>Skill</th>
+              <th>Student Answer</th>
+              <th>Correct Answer</th>
+              <th>Result</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="log-table-body"></tbody>
+        </table>
       </div>
-      <button class="primary-btn" id="start-btn">Start Investigation</button>
-    </div>
-
-    <!-- Active Game Area -->
-    <div id="game-area" style="display:none;">
-      <div class="case-tag" id="skill-tag">Skill</div>
