@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detective Zen — Grade 6 English Mystery</title>
+  <style>
+    :root {
+      --bg: #121622;
+      --card: #1c2233;
+      --accent: #f5b942;
+      --accent-hover: #ffca5c;
+      --text: #eef2f7;
+      --muted: #9aa5b8;
+      --correct: #2ecc71;
+      --wrong: #e74c3c;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 740px;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      border: 1px solid #2b344d;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #2b344d;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    h1 { margin: 0; font-size: 1.6rem; color: var(--accent); }
+
+    .stats { display: flex; gap: 10px; font-weight: bold; font-size: 0.9rem; }
+
+    .badge {
+      background: #273047;
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+
+    .badge.timer-warn { background: rgba(231, 76, 60, 0.25); color: #ff7675; }
+
+    .start-screen, .end-screen { text-align: center; padding: 20px 10px; }
+    .start-screen h2, .end-screen h2 { color: var(--accent); font-size: 1.8rem; margin-top: 0; }
+    .start-screen p { color: var(--muted); line-height: 1.6; max-width: 540px; margin: 0 auto 24px; }
+
+    .controls-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    label.toggle {
+      background: #262f45;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .case-tag {
+      display: inline-block;
+      background: rgba(245, 185, 66, 0.15);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .story-box {
+      background: #151a27;
+      border-left: 4px solid var(--accent);
+      padding: 16px;
+      border-radius: 6px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+    }
+
+    .story-box strong { color: var(--accent); }
+
+    .question { font-size: 1.15rem; font-weight: 600; margin-bottom: 16px; }
+
+    .options { display: grid; gap: 12px; }
+
+    button.option-btn {
+      background: #262f45;
+      color: var(--text);
+      border: 2px solid transparent;
+      border-radius: 8px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button.option-btn:hover:not(:disabled) {
+      background: #303b57;
+      border-color: var(--accent);
+    }
+
+    button.option-btn.correct { background: rgba(46, 204, 113, 0.2); border-color: var(--correct); }
+    button.option-btn.wrong { background: rgba(231, 76, 60, 0.2); border-color: var(--wrong); }
+
+    .feedback {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 8px;
+      display: none;
+      line-height: 1.5;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.good { background: rgba(46, 204, 113, 0.15); border: 1px solid var(--correct); }
+    .feedback.bad { background: rgba(231, 76, 60, 0.15); border: 1px solid var(--wrong); }
+
+    .primary-btn {
+      margin-top: 20px;
+      background: var(--accent);
+      color: #121622;
+      border: none;
+      padding: 12px 26px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .primary-btn:hover { background: var(--accent-hover); }
+
+    .rank-badge {
+      display: inline-block;
+      background: rgba(245, 185, 66, 0.2);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🕵️ Detective Zen</h1>
+      <div class="stats" id="hud" style="display:none;">
+        <span class="badge" id="case-counter">Case 1 / 10</span>
+        <span class="badge" id="score-counter">Clues: 0</span>
+        <span class="badge" id="timer-badge">⏱️ 30s</span>
+      </div>
+    </header>
+
+    <!-- Start Screen -->
+    <div class="start-screen" id="start-screen">
+      <h2>Welcome to the Agency, Junior Detective!</h2>
+      <p>
+        Solve 10 Grade 6 English mysteries by analyzing context clues, grammar, figurative language,
+        and reading inferences. Earn your Detective Rank at the end of the shift!
+      </p>
+      <div class="controls-row">
+        <label class="toggle">
+          <input type="checkbox" id="timer-toggle" checked />
+          Enable 30s Case Timer
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="sound-toggle" checked />
+          Sound Effects
+        </label>
+      </div>
+      <button class="primary-btn" id="start-btn" disabled>Loading Case Files...</button>
+    </div>
+
+    <!-- Active Game Area -->
+    <div id="game-area" style="display:none;">
+      <div class="case-tag" id="skill-tag">Skill</div>
+      <div class="story-box" id="story-text"></div>
+      <div class="question" id="question-text"></div>
+      <div class="options" id="options-container"></div>
+      <div class="feedback" id="feedback-box"></div>
+      <button class="primary-btn" id="next-btn" style="display:none;">Next Clue →</button>
+    </div>
+
+    <!-- End Screen -->
+    <div class="end-screen" id="end-screen" style="display:none;">
+      <h2>Shift Complete, Detective!</h2>
+      <div class="rank-badge" id="rank-display">Rank: Master Sleuth</div>
+      <p id="final-summary"></p>
+      <button class="primary-btn" onclick="restartGame()">Play Again</button>
+    </div>
+  </div>
+
+  <script>
+    let cases = [];
+    let currentIndex = 0;
+    let score = 0;
+    let timerInterval = null;
+    let timeLeft = 30;
+    let useTimer = true;
+    let useSound = true;
+
+    const startScreen = document.getElementById("start-screen");
+    const gameArea = document.getElementById("game-area");
+    const endScreen = document.getElementById("end-screen");
+    const hud = document.getElementById("hud");
+    const startBtn = document.getElementById("start-btn");
+    const timerBadge = document.getElementById("timer-badge");
+
+    // Simple Web Audio API synthesizer for sound effects
+    function playTone(type) {
+      if (!useSound) return;
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (type === "correct") {
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+        osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1); // E5
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      } else {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(180, ctx.currentTime);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      }
+    }
+
+    // Load cases from cases.json
+    fetch("cases.json")
+      .then(res => res.json())
+      .then(data => {
+        cases = data;
+        startBtn.disabled = false;
+        startBtn.textContent = "Start Investigation";
+      })
+      .catch(() => {
+        startBtn.textContent = "Error loading cases.json";
+      });
+
+    startBtn.onclick = () => {
+      useTimer = document.getElementById("timer-toggle").checked;
+      useSound = document.getElementById("sound-toggle").checked;
+      timerBadge.style.display = useTimer ? "inline-block" : "none";
+      startScreen.style.display = "none";
+      hud.style.display = "flex";
+      gameArea.style.display = "block";
+      loadCase();
+    };
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      if (!useTimer) return;
+      timeLeft = 30;
+      timerBadge.textContent = `⏱️ ${timeLeft}s`;
+      timerBadge.classList.remove("timer-warn");
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        timerBadge.textContent = `⏱️ ${timeLeft}s`;
+        if (timeLeft <= 10) timerBadge.classList.add("timer-warn");
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function handleTimeout() {
+      const current = cases[currentIndex];
+      const allBtns = document.querySelectorAll(".option-btn");
+      allBtns.forEach(b => b.disabled = true);
+      allBtns[current.answer].classList.add("correct");
+      playTone("wrong");
+
+      const feedbackBox = document.getElementById("feedback-box");
+      feedbackBox.className = "feedback show bad";
+      feedbackBox.textContent = `Time's up! ${current.explanation}`;
+      showNextButton();
+    }
+
+    function loadCase() {
+      const current = cases[currentIndex];
+      document.getElementById("case-counter").textContent = `Case ${currentIndex + 1} / ${cases.length}`;
+      document.getElementById("skill-tag").textContent = `Skill: ${current.skill}`;
+      document.getElementById("story-text").innerHTML = current.story;
+      document.getElementById("question-text").textContent = current.question;
+
+      const optionsContainer = document.getElementById("options-container");
+      const feedbackBox = document.getElementById("feedback-box");
