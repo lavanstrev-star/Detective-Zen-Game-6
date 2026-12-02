@@ -32,10 +32,11 @@ th,td{padding:8px;border-bottom:1px solid #2b344d;text-align:left}
     </div>
   </header>
 
-  <div id="pinView" style="display:none;background:#151a27;padding:16px;border-radius:8px;margin-bottom:16px">
-    <h3 style="margin-top:0;color:#f5b942">Teacher Portal (PIN: 1234)</h3>
-    <input type="password" id="pinIn" placeholder="Enter 1234" maxlength="4">
-    <button class="btn" onclick="checkPin()">Unlock Log</button>
+    <div id="pinView" style="display:none;background:#151a27;padding:16px;border-radius:8px;margin-bottom:16px">
+    <h3 style="margin-top:0;color:#f5b942">Teacher Portal</h3>
+    <input type="text" id="tUser" placeholder="Teacher Username">
+    <input type="password" id="pinIn" placeholder="Password">
+    <button class="btn" onclick="checkPin()">Login</button>
     <button class="btn2" onclick="hide('pinView')">Cancel</button>
   </div>
 
